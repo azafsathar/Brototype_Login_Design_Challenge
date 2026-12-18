@@ -1,0 +1,515 @@
+:root {
+  --midnight: #0B1D3A;
+  --frost: #EAF4FF;
+  --gold: #E0A526;
+  --berry: #9B1B4B;
+  --ink: #142B49;
+  --muted: #687C95;
+  --line: #CAD8E8;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; margin: 0; }
+body {
+  overflow-x: hidden;
+  background: var(--midnight);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.page-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  background: var(--frost);
+}
+
+/* Festive panel: midnight sky, animated snow and a hand-drawn winter snow globe. */
+.festive-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 680px;
+  overflow: hidden;
+  padding: 34px clamp(30px, 5vw, 74px) 24px;
+  color: var(--frost);
+  background: radial-gradient(ellipse at 66% 42%, #28496F 0%, #172F53 39%, var(--midnight) 78%);
+}
+.sky-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(224,165,38,.17), transparent 24%),
+    radial-gradient(ellipse at 35% 76%, rgba(104,145,184,.16), transparent 42%),
+    linear-gradient(155deg, rgba(255,255,255,.045), transparent 55%);
+}
+.brand-lockup {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.brand-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: 0 0 22px rgba(224,165,38,.13);
+}
+.brand-name { font-size: 26px; font-weight: 800; letter-spacing: -.8px; }
+.brand-tagline {
+  margin-top: 3px;
+  color: #C8D9EF;
+  font-size: 10px;
+  letter-spacing: 2.1px;
+}
+.season-copy {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 520px);
+  margin-top: clamp(55px, 8vh, 88px);
+}
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.season-copy h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(52px, 5.4vw, 80px);
+  line-height: .91;
+  letter-spacing: -3px;
+  text-shadow: 0 5px 24px rgba(0,0,0,.18);
+}
+.season-copy h1 span,
+.season-copy h1 strong { display: block; }
+.season-copy h1 span { color: #F4F7FC; font-weight: 700; }
+.season-copy h1 strong { color: var(--gold); font-style: italic; font-weight: 700; }
+.season-subtitle {
+  max-width: 360px;
+  margin: 20px 0 0;
+  color: #D3E1F1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.winter-scene {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -1%;
+  left: 0;
+  height: 59%;
+  min-height: 330px;
+  pointer-events: none;
+}
+.christmas-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.24));
+}
+.festive-footer {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  color: #D4E3F5;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* The two festive garland light strings begin dim and light independently on valid fields. */
+.festive-light-string .light-wire {
+  stroke: #68798E;
+  opacity: .78;
+  transition: stroke .25s ease, opacity .25s ease, filter .25s ease;
+}
+.festive-light-string .bulb {
+  fill: #596A80;
+  stroke: #93A2B4;
+  stroke-width: 1;
+  opacity: .9;
+  transition: fill .25s ease, opacity .25s ease, filter .25s ease;
+}
+body:has(#phone:valid) .festive-lights-phone .light-wire {
+  stroke: var(--gold);
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(224,165,38,.65));
+}
+body:has(#phone:valid) .festive-lights-phone .bulb {
+  fill: #FFE39A;
+  stroke: #FFF0BE;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--gold));
+}
+body:has(#password:valid) .festive-lights-password .light-wire {
+  stroke: var(--berry);
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(155,27,75,.65));
+}
+body:has(#password:valid) .festive-lights-password .bulb {
+  fill: #FFD4E2;
+  stroke: #FFF0F5;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--berry));
+}
+
+/* CSS-only snowfall. It pauses whenever either form input has focus. */
+.snowfall {
+  position: absolute;
+  z-index: 3;
+  inset: -20% 0 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #FFF 98%, transparent),
+    radial-gradient(2px 2px at 80px 110px, #EAF4FF 98%, transparent),
+    radial-gradient(1.5px 1.5px at 150px 70px, #FFF 98%, transparent),
+    radial-gradient(2px 2px at 240px 160px, #FFF 98%, transparent);
+  background-size: 270px 220px;
+  animation: snowfall 18s linear infinite;
+}
+.snow-b { background-size: 190px 250px; animation-duration: 25s; opacity: .34; transform: scale(1.3); }
+.snow-c { background-size: 340px 300px; animation-duration: 32s; opacity: .24; }
+@keyframes snowfall {
+  from { background-position: 0 -220px; }
+  to { background-position: 80px 900px; }
+}
+body:has(input:focus) .snowfall { animation-play-state: paused; }
+
+/* Login panel and native, browser-enforced form validation. */
+.login-panel {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding: 36px clamp(28px, 4vw, 58px);
+  background: linear-gradient(145deg, #F7FAFF 0%, var(--frost) 54%, #E2EEFB 100%);
+}
+.login-panel::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 0, #FFF 0, transparent 36%);
+  content: "";
+  pointer-events: none;
+}
+.login-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  padding: clamp(25px, 3vw, 38px);
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 22px;
+  background: rgba(255,255,255,.48);
+  box-shadow: 0 24px 70px rgba(11,29,58,.09), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.login-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--berry);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+}
+.login-kicker span { width: 32px; height: 4px; border-radius: 4px; background: var(--gold); }
+.login-inner h2 {
+  margin: 15px 0 8px;
+  color: var(--midnight);
+  font-size: clamp(32px, 3vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.7px;
+}
+.welcome-copy {
+  margin: 0 0 32px;
+  color: #647790;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.login-form { display: block; }
+.field-group { margin-bottom: 21px; }
+.field-group > label {
+  display: block;
+  margin: 0 0 9px;
+  color: #203A5B;
+  font-size: 13px;
+  font-weight: 700;
+}
+.input-shell {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  border: 1px solid #C5D4E5;
+  border-radius: 13px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 3px 12px rgba(11,29,58,.04);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.input-shell:focus-within {
+  border-color: var(--berry);
+  box-shadow: 0 0 0 4px rgba(155,27,75,.09);
+}
+.country-prefix {
+  display: grid;
+  height: 100%;
+  min-width: 66px;
+  place-items: center;
+  color: var(--midnight);
+  font-size: 14px;
+  font-weight: 800;
+}
+.field-divider { width: 1px; height: 26px; background: #D8E2ED; }
+.input-shell input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--midnight);
+  font-family: inherit;
+  font-size: 14px;
+}
+.input-shell input::placeholder { color: #91A0B2; opacity: 1; }
+.password-shell input { padding-right: 15px; }
+.field-error {
+  display: none;
+  margin: 8px 2px 0;
+  color: var(--berry);
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Keep the error hidden until the visitor starts entering a candidate number. */
+.phone-group:has(#phone:not(:placeholder-shown):invalid) .field-error { display: block; }
+.phone-group:has(#phone:valid) .field-error { display: none; }
+.forgot-row { margin: -9px 0 22px; text-align: right; }
+.forgot-row a {
+  color: var(--berry);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.forgot-row a:hover { text-decoration: underline; }
+.login-button {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 13px;
+  background: #C5D0DE;
+  color: #FFF;
+  cursor: not-allowed;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .15px;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+/* HTML required/pattern/minlength constraints block an invalid form submission. */
+.login-form:has(#phone:valid):has(#password:valid) .login-button {
+  background: var(--berry);
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(155,27,75,.16);
+}
+.login-form:has(#phone:valid):has(#password:valid) .login-button:hover {
+  transform: translateY(-2px);
+  background: var(--gold);
+  color: var(--midnight);
+  box-shadow: 0 10px 22px rgba(224,165,38,.26);
+}
+.button-arrow { font-size: 20px; font-weight: 400; }
+.form-note {
+  margin: 16px 0 25px;
+  color: #8796A9;
+  font-size: 11px;
+  text-align: center;
+}
+.login-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #75869C;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.login-bottom span { height: 1px; flex: 1; background: #CFDAE6; }
+.login-bottom b { color: var(--gold); font-size: 12px; }
+.copyright { margin: 14px 0 0; color: #9AA8B8; font-size: 10px; text-align: center; }
+
+@media (max-width: 900px) {
+  .festive-panel { padding-right: 30px; padding-left: 30px; }
+  .login-panel { padding: 28px 30px; }
+  .season-copy h1 { font-size: clamp(48px, 6vw, 66px); }
+  .winter-scene { height: 55%; }
+}
+
+/* On phones the festive art becomes a compact header above the form. */
+@media (max-width: 650px) {
+  .page-shell { display: flex; min-height: 100svh; flex-direction: column; }
+  .festive-panel {
+    width: 100%;
+    height: 265px;
+    min-height: 235px;
+    max-height: 285px;
+    flex: 0 0 auto;
+    padding: 17px 22px 12px;
+  }
+  .brand-mark { width: 38px; height: 38px; border-radius: 10px; font-size: 21px; }
+  .brand-name { font-size: 21px; }
+  .brand-tagline { font-size: 8px; }
+  .season-copy { width: 66%; margin-top: 25px; }
+  .eyebrow { margin-bottom: 9px; font-size: 8px; letter-spacing: 1.8px; }
+  .season-copy h1 { font-size: clamp(38px, 10vw, 48px); line-height: .9; letter-spacing: -1.8px; }
+  .season-subtitle { max-width: 225px; margin-top: 10px; font-size: 10px; line-height: 1.4; }
+  .winter-scene { right: -8px; bottom: 0; left: auto; width: 59%; height: 76%; min-height: 0; }
+  .festive-footer { bottom: 7px; font-size: 7px; letter-spacing: 2px; }
+  .login-panel { display: block; flex: 1 0 auto; padding: 23px 24px 22px; }
+  .login-inner { max-width: 440px; margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .login-inner h2 { margin: 10px 0 5px; font-size: 31px; }
+  .welcome-copy { margin-bottom: 22px; font-size: 12px; }
+  .field-group { margin-bottom: 16px; }
+  .input-shell { height: 51px; }
+  .login-button { height: 51px; }
+  .forgot-row { margin-top: -6px; margin-bottom: 17px; }
+  .form-note { margin: 12px 0 19px; }
+}
+
+@media (max-width: 380px) {
+  .festive-panel { height: 245px; min-height: 225px; padding-right: 18px; padding-left: 18px; }
+  .season-copy { width: 68%; margin-top: 20px; }
+  .season-copy h1 { font-size: 39px; }
+  .season-subtitle { max-width: 190px; font-size: 9px; }
+  .winter-scene { right: -12px; width: 59%; height: 73%; }
+  .login-panel { padding: 18px 19px 20px; }
+  .login-inner h2 { font-size: 29px; }
+  .welcome-copy { margin-bottom: 18px; }
+  .field-group { margin-bottom: 14px; }
+  .field-group > label { margin-bottom: 7px; font-size: 12px; }
+  .input-shell { height: 48px; border-radius: 11px; }
+  .country-prefix { min-width: 58px; font-size: 12px; }
+  .input-shell input { padding-left: 10px; font-size: 12px; }
+  .forgot-row { margin-bottom: 14px; }
+  .login-button { height: 48px; }
+  .form-note { margin: 10px 0 16px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Final Brototype polish: one continuous colour field across both panels. */
+.page-shell {
+  background: linear-gradient(108deg,
+    #0B1D3A 0%,
+    #173657 31%,
+    #315779 43%,
+    #9CB8D2 54%,
+    #DCEAF7 66%,
+    #EAF4FF 78%,
+    #EAF4FF 100%);
+}
+.festive-panel {
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(224,165,38,.12), transparent 28%),
+    radial-gradient(ellipse at 45% 78%, rgba(116,157,196,.22), transparent 48%),
+    linear-gradient(105deg, rgba(11,29,58,.98), rgba(23,54,87,.90) 72%, rgba(49,87,121,.54));
+}
+.login-panel {
+  background: linear-gradient(105deg,
+    rgba(156,184,210,.20) 0%,
+    rgba(220,234,247,.76) 23%,
+    rgba(234,244,255,.97) 55%,
+    #EAF4FF 100%);
+}
+.login-panel::before {
+  background:
+    radial-gradient(circle at 100% 0, rgba(255,255,255,.9), transparent 38%),
+    linear-gradient(135deg, rgba(255,255,255,.12), transparent 62%);
+}
+.login-inner {
+  border-color: rgba(255,255,255,.88);
+  background: rgba(255,255,255,.68);
+  box-shadow: 0 24px 70px rgba(11,29,58,.13), inset 0 1px 0 rgba(255,255,255,.96);
+  backdrop-filter: blur(10px);
+}
+.input-shell {
+  border-color: #BDCDDF;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 4px 14px rgba(11,29,58,.055);
+}
+.input-shell:focus-within {
+  border-color: var(--berry);
+  box-shadow: 0 0 0 4px rgba(155,27,75,.10), 0 5px 16px rgba(11,29,58,.06);
+}
+.country-prefix {
+  min-width: 70px;
+  color: #243D5B;
+  letter-spacing: .2px;
+}
+.login-button {
+  background: #C5D0DE;
+}
+.login-form:has(#phone:valid):has(#password:valid) .login-button {
+  background: var(--berry);
+}
+@media (max-width: 650px) {
+  .page-shell {
+    background: linear-gradient(180deg,
+      #0B1D3A 0%,
+      #173657 19%,
+      #315779 27%,
+      #9CB8D2 34%,
+      #DCEAF7 43%,
+      #EAF4FF 55%,
+      #EAF4FF 100%);
+  }
+  .festive-panel {
+    background:
+      radial-gradient(ellipse at 78% 70%, rgba(224,165,38,.12), transparent 30%),
+      linear-gradient(180deg, rgba(11,29,58,.98), rgba(23,54,87,.91) 78%, rgba(49,87,121,.78));
+  }
+  .login-panel {
+    background: linear-gradient(180deg,
+      rgba(156,184,210,.30) 0%,
+      rgba(220,234,247,.82) 13%,
+      rgba(234,244,255,.98) 34%,
+      #EAF4FF 100%);
+  }
+  .login-inner {
+    background: rgba(255,255,255,.54);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 18px;
+    padding: 20px 17px;
+    box-shadow: 0 16px 42px rgba(11,29,58,.07);
+    backdrop-filter: blur(8px);
+  }
+}
+@media (max-width: 380px) {
+  .login-inner { padding: 17px 14px; }
+}

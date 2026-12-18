@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1D3A">
+  <title>Brototype Campus — Christmas Login</title>
+  <link rel="stylesheet" href="updated-christmas-login.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="festive-panel" aria-label="Christmas celebration">
+      <div class="sky-glow" aria-hidden="true"></div>
+      <div class="snowfall snow-a" aria-hidden="true"></div>
+      <div class="snowfall snow-b" aria-hidden="true"></div>
+      <div class="snowfall snow-c" aria-hidden="true"></div>
+
+      <header class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">B</div>
+        <div>
+          <div class="brand-name">Brototype</div>
+          <div class="brand-tagline">LEARN · BUILD · GROW</div>
+        </div>
+      </header>
+
+      <div class="season-copy">
+        <p class="eyebrow">A SEASON OF NEW BEGINNINGS</p>
+        <h1><span>Merry</span><strong>Christmas!</strong></h1>
+        <p class="season-subtitle">Dream bigger. Build better. Your next chapter starts here.</p>
+      </div>
+
+      <div class="winter-scene" aria-hidden="true">
+        <svg class="christmas-art" viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="globeGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF4FF" stop-opacity=".25"/><stop offset=".5" stop-color="#8DB5D8" stop-opacity=".08"/><stop offset="1" stop-color="#DCEBFA" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="globeBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5D77D"/><stop offset=".35" stop-color="#B77A2B"/><stop offset="1" stop-color="#70451F"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#AFC7DE"/></linearGradient>
+    <linearGradient id="cabin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A95B50"/><stop offset="1" stop-color="#542D3D"/></linearGradient>
+    <linearGradient id="giftRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D94C78"/><stop offset="1" stop-color="#791238"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="globeClip"><circle cx="320" cy="245" r="163"/></clipPath>
+  </defs>
+  <!-- winter sky and distant snowflakes -->
+  <g fill="#EAF4FF" opacity=".85"><circle cx="85" cy="70" r="2"/><circle cx="540" cy="80" r="2"/><circle cx="90" cy="250" r="1.8"/><circle cx="555" cy="220" r="2"/><circle cx="170" cy="30" r="1.5"/><circle cx="470" cy="38" r="1.5"/></g>
+  <g stroke="#D8E9F8" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M95 125v30m-15-15h30m-25-10 20 20m0-20-20 20"/><path d="M535 135v28m-14-14h28m-24-10 20 20m0-20-20 20"/><path d="M115 285v22m-11-11h22m-19-8 16 16m0-16-16 16"/></g>
+  <!-- two festive garlands, kept independently linked to form validation -->
+  <g class="festive-light-string festive-lights-phone"><path class="light-wire" d="M65 82Q180 145 320 90T575 82" fill="none" stroke-width="2.5"/><g class="bulbs"><circle class="bulb" cx="95" cy="99" r="4"/><circle class="bulb" cx="155" cy="119" r="4"/><circle class="bulb" cx="220" cy="123" r="4"/><circle class="bulb" cx="285" cy="101" r="4"/><circle class="bulb" cx="350" cy="94" r="4"/><circle class="bulb" cx="415" cy="105" r="4"/><circle class="bulb" cx="480" cy="119" r="4"/><circle class="bulb" cx="545" cy="99" r="4"/></g></g>
+  <g class="festive-light-string festive-lights-password"><path class="light-wire" d="M45 160Q180 205 320 155T595 160" fill="none" stroke-width="2"/><g class="bulbs"><circle class="bulb" cx="80" cy="174" r="3.7"/><circle class="bulb" cx="145" cy="188" r="3.7"/><circle class="bulb" cx="210" cy="190" r="3.7"/><circle class="bulb" cx="275" cy="168" r="3.7"/><circle class="bulb" cx="345" cy="160" r="3.7"/><circle class="bulb" cx="410" cy="170" r="3.7"/><circle class="bulb" cx="475" cy="188" r="3.7"/><circle class="bulb" cx="555" cy="174" r="3.7"/></g></g>
+  <!-- snow globe -->
+  <ellipse cx="320" cy="420" rx="205" ry="20" fill="#06152D" opacity=".45"/>
+  <circle cx="320" cy="245" r="174" fill="#BBD4EA" opacity=".16" stroke="#EAF4FF" stroke-width="8"/>
+  <circle cx="320" cy="245" r="163" fill="url(#globeGlass)" stroke="#DDEBFA" stroke-opacity=".7" stroke-width="2"/>
+  <g clip-path="url(#globeClip)">
+    <path d="M145 310Q220 270 285 304T420 296T500 310V420H140Z" fill="#28496F" opacity=".65"/>
+    <!-- distant snowy hills -->
+    <path d="M145 300L205 240L255 294L320 218L385 292L445 235L500 305V400H145Z" fill="#8FAFCB" opacity=".48"/>
+    <path d="M190 255l15-15 14 17m84-20 17-19 18 21m87 4 20-23 20 25" fill="none" stroke="#F7FBFF" stroke-width="7" stroke-linecap="round"/>
+    <!-- cozy winter cottage -->
+    <path d="M236 294L320 229L405 294V365H236Z" fill="url(#cabin)" stroke="#EAF4FF" stroke-width="2"/>
+    <path d="M219 293L320 215L420 293L405 300L320 238L236 300Z" fill="url(#roof)" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M260 280V251L280 235L300 251V280" fill="#345779" stroke="#EAF4FF" stroke-width="2"/>
+    <rect x="266" y="309" width="29" height="39" rx="3" fill="#F5D77D" stroke="#FFF1C3" stroke-width="2"/><path d="M280 309v39m-14-20h29" stroke="#9B6540" stroke-width="2"/>
+    <rect x="337" y="309" width="34" height="28" rx="3" fill="#F5D77D" stroke="#FFF1C3" stroke-width="2"/><path d="M354 309v28m-17-14h34" stroke="#9B6540" stroke-width="2"/>
+    <path d="M318 365V333Q318 315 337 315Q356 315 356 333V365Z" fill="#182F4E" stroke="#DCEBFA" stroke-width="2"/>
+    <path d="M337 318v47" stroke="#E0A526" stroke-width="2"/>
+    <!-- small snow-covered firs at the edges -->
+    <g fill="#234A68" stroke="#DDEBFA" stroke-width="2"><path d="M180 365l27-65 27 65zM173 340l34-52 34 52zM397 365l29-70 29 70zM392 339l34-55 34 55z"/></g>
+    <g fill="#FFFFFF"><path d="M184 338l23-50 23 50q-23-8-46 0M401 337l25-53 25 53q-25-8-50 0"/></g>
+    <!-- falling snow inside the globe -->
+    <g fill="#FFFFFF" opacity=".9"><circle cx="190" cy="210" r="3"/><circle cx="225" cy="180" r="2"/><circle cx="270" cy="205" r="2.5"/><circle cx="380" cy="190" r="3"/><circle cx="430" cy="220" r="2"/><circle cx="390" cy="265" r="2.5"/><circle cx="245" cy="270" r="2"/><circle cx="350" cy="285" r="2"/></g>
+    <path d="M180 365Q245 345 310 365T460 360V405H180Z" fill="#F7FBFF"/>
+  </g>
+  <!-- glass highlight -->
+  <path d="M205 130Q170 175 180 230" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+  <path d="M450 155q18 28 14 58" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".22"/>
+  <!-- gold globe pedestal -->
+  <path d="M190 397Q320 420 450 397L438 432Q320 455 202 432Z" fill="url(#globeBase)" stroke="#F5D77D" stroke-width="3"/>
+  <path d="M205 408Q320 428 435 408" fill="none" stroke="#FFF0BC" stroke-width="3" opacity=".8"/>
+  <rect x="220" y="432" width="200" height="15" rx="7" fill="#75451F" stroke="#DDAE4E" stroke-width="2"/>
+  <!-- presents in front -->
+  <g transform="translate(100 358)"><rect x="0" y="17" width="70" height="52" rx="4" fill="url(#giftRed)" stroke="#F6D8E2" stroke-width="2"/><rect x="29" y="17" width="12" height="52" fill="#E0A526"/><rect x="-5" y="8" width="80" height="15" rx="4" fill="#C23A68"/><path d="M35 9C8-14 15-25 27-20Q37-16 36 9Q40-13 54-18Q69-15 35 9Z" fill="none" stroke="#E0A526" stroke-width="5"/></g>
+  <g transform="translate(460 362) scale(.9)"><rect x="0" y="17" width="76" height="55" rx="4" fill="#345779" stroke="#DCEBFA" stroke-width="2"/><rect x="32" y="17" width="13" height="55" fill="#E0A526"/><rect x="-5" y="8" width="86" height="15" rx="4" fill="#52799E"/><path d="M38 9C10-14 18-25 30-20Q40-16 39 9Q43-13 57-18Q72-15 38 9Z" fill="none" stroke="#E0A526" stroke-width="5"/></g>
+</svg>
+      </div>
+
+      <footer class="festive-footer">✦ &nbsp; LEARN. BUILD. GROW. &nbsp; ✦</footer>
+    </section>
+
+    <section class="login-panel" aria-label="Student sign in">
+      <div class="login-inner">
+        <div class="login-kicker"><span aria-hidden="true"></span> BROTOTYPE CAMPUS</div>
+        <h2>Student Portal</h2>
+        <p class="welcome-copy">Welcome back! Sign in to continue your learning journey.</p>
+
+        <form class="login-form" action="#campus-login" method="post">
+          <div class="field-group phone-group">
+            <label for="phone">Phone number</label>
+            <div class="input-shell phone-shell">
+              <span class="country-prefix" aria-label="India country code">+91</span>
+              <span class="field-divider" aria-hidden="true"></span>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                placeholder="Enter 10-digit number"
+                minlength="10"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                required
+                aria-describedby="phone-error">
+            </div>
+            <p class="field-error" id="phone-error">Santa can’t find that number</p>
+          </div>
+
+          <div class="field-group password-group">
+            <label for="password">Password</label>
+            <div class="input-shell password-shell">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                minlength="8"
+                required>
+            </div>
+          </div>
+
+          <div class="forgot-row"><a href="mailto:support@brototype.com?subject=Password%20reset">Forgot password?</a></div>
+
+          <button class="login-button" type="submit">
+            <span>Log in</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="form-note">Secure access to your Brototype learning journey.</p>
+        </form>
+
+        <div class="login-bottom"><span></span><b>✦</b> BROCAMP CAMPUS <b>✦</b><span></span></div>
+        <p class="copyright">© Brototype · Learn. Build. Grow.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
